@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoTrack – PBL Project Plan (Single‑file HTML)</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#111a2e; --muted:#94a3b8; --text:#e5e7eb; --accent:#22c55e; --accent-2:#06b6d4; --warn:#f59e0b; --danger:#ef4444; --border:#1f2a44;
+    }
+    [data-theme="light"]{ --bg:#f6f7fb; --card:#ffffff; --muted:#475569; --text:#0f172a; --accent:#16a34a; --accent-2:#0891b2; --warn:#b45309; --danger:#b91c1c; --border:#e5e7eb; }
+    html,body{height:100%;}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background:var(--bg); color:var(--text);}
+    .container{max-width:1100px; margin:0 auto; padding:24px;}
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; position:sticky; top:0; backdrop-filter:saturate(1.2) blur(8px); background:color-mix(in oklab, var(--bg), transparent 65%); border-bottom:1px solid var(--border); z-index:10;}
+    header h1{font-size:clamp(20px, 2.5vw, 36px); margin:0; letter-spacing:0.4px}
+    header .tag{font-size:12px; padding:6px 10px; border-radius:999px; background:color-mix(in oklab, var(--accent), transparent 85%); color:var(--text); border:1px solid color-mix(in oklab, var(--accent), transparent 65%)}
+    .btn{appearance:none; border:1px solid var(--border); background:linear-gradient(180deg, color-mix(in oklab, var(--card), transparent 0%), color-mix(in oklab, var(--card), black 1%)); color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer; font-weight:600;}
+    .btn:hover{border-color:color-mix(in oklab, var(--accent), transparent 35%);} 
+    .btn-accent{background:linear-gradient(180deg, color-mix(in oklab, var(--accent), transparent 70%), color-mix(in oklab, var(--accent), transparent 60%)); border-color:color-mix(in oklab, var(--accent), transparent 40%);} 
+    nav{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0}
+    nav a{font-size:14px; text-decoration:none; color:var(--muted); padding:6px 10px; border:1px solid var(--border); border-radius:999px}
+    main{display:grid; gap:18px; margin-top:18px}
+    section{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px}
+    section h2{margin:6px 0 14px; font-size:22px}
+    .grid-2{display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:18px}
+    .grid-3{display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:18px}
+    @media (max-width: 900px){ .grid-2, .grid-3{grid-template-columns: 1fr;} }
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px dashed var(--border); font-size:13px}
+    .accent{color:var(--accent)}
+    .muted{color:var(--muted)}
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background: color-mix(in oklab, var(--card), black 8%); border:1px solid var(--border); padding:3px 6px; border-radius:6px; font-size:12px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px}
+    .list-tight li{margin:8px 0}
+    .progress{height:10px; background:color-mix(in oklab, var(--card), black 10%); border:1px solid var(--border); border-radius:999px; overflow:hidden}
+    .progress > span{display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); width:0%}
+    table{width:100%; border-collapse:collapse; font-size:14px}
+    th,td{padding:10px; border-bottom:1px dashed var(--border); text-align:left}
+    th{color:var(--muted); font-weight:700}
+    .role{display:flex; gap:10px; align-items:flex-start}
+    .role i{font-size:20px}
+    .kanban{display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:14px}
+    .kanban-col h4{margin:6px 0 8px}
+    .kanban-col .card{min-height:120px}
+    .arch{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; align-items:stretch}
+    .arch .box{border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center}
+    @media (max-width: 900px){ .arch{grid-template-columns:repeat(2, 1fr);} }
+    .small{font-size:12px}
+    .hint{padding:10px; border-radius:12px; background:color-mix(in oklab, var(--warn), transparent 85%); border:1px solid color-mix(in oklab, var(--warn), transparent 70%)}
+    .success{padding:10px; border-radius:12px; background:color-mix(in oklab, var(--accent), transparent 85%); border:1px solid color-mix(in oklab, var(--accent), transparent 70%)}
+    footer{padding:30px 24px; text-align:center; color:var(--muted)}
+    .editable[contenteditable="true"]{outline: 2px dashed color-mix(in oklab, var(--accent), transparent 60%); border-radius:8px; padding:6px}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex; gap:12px; align-items:center">
+      <h1>EcoTrack <span class="muted">— Project‑Based Learning</span></h1>
+      <span class="tag">Full‑stack • APIs • Data Viz • UX</span>
+    </div>
+    <div style="display:flex; gap:8px">
+      <button class="btn" id="themeBtn" title="Toggle theme">🌓 Theme</button>
+      <button class="btn" onclick="window.print()" title="Export / Print">🖨️ Export</button>
+      <button class="btn" id="resetBtn" title="Reset saved progress">♻️ Reset</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#goals">Goals</a>
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#rubric">Rubric</a>
+      <a href="#team">Team Roles</a>
+      <a href="#kanban">Kanban</a>
+      <a href="#risks">Risks</a>
+      <a href="#resources">Resources</a>
+    </nav>
+
+    <section id="overview">
+      <h2>Project Idea: <span class="accent">EcoTrack</span> — Personal Carbon Footprint & Savings Tracker</h2>
+      <div class="grid-2">
+        <div>
+          <p><strong>Problem</strong>: Many people want to live sustainably but don’t know which daily actions matter most. Carbon calculators exist, but they’re hard to use and rarely show money saved.</p>
+          <p><strong>Solution</strong>: Build a web app that ingests simple activity logs (transport, food, electricity) and <em>instantly</em> estimates emissions and cost, suggests high‑impact changes, and visualizes progress over time.</p>
+          <div class="hint small">Make this yours: click any text with a dotted outline to edit. Your changes auto‑save in the browser.</div>
+        </div>
+        <div class="card editable" contenteditable="true">
+          <h3 style="margin-top:0">Customize the Context</h3>
+          <ul class="list-tight">
+            <li><strong>Target audience</strong>: Students & families in my city</li>
+            <li><strong>Region</strong>: Example City, Country</li>
+            <li><strong>Constraints</strong>: Works offline, mobile‑first</li>
+            <li><strong>Pitch</strong>: “Save money while saving the planet.”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <h2>Learning Goals (PBL)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Technical</strong>
+          <ul class="list-tight">
+            <li>REST API design & authentication</li>
+            <li>LocalStorage + IndexedDB for caching</li>
+            <li>Charts & accessibility (A11y)</li>
+            <li>Automated tests (unit + e2e)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Process</strong>
+          <ul class="list-tight">
+            <li>Agile sprints & Kanban</li>
+            <li>Code reviews & CI basics</li>
+            <li>Usability testing with 5 users</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Impact</strong>
+          <ul class="list-tight">
+            <li>Measure CO₂e reduction vs baseline</li>
+            <li>Track ₹ savings from changes</li>
+            <li>Reflective report & demo day</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <div class="grid-2">
+        <div>
+          <ul class="list-tight">
+            <li><label><input type="checkbox" class="feat"> Activity logger (transport, food, electricity)</label></li>
+            <li><label><input type="checkbox" class="feat"> Emissions calculations with emission factors</label></li>
+            <li><label><input type="checkbox" class="feat"> Cost estimates (fuel, power rates)</label></li>
+            <li><label><input type="checkbox" class="feat"> Weekly trends & charts</label></li>
+            <li><label><input type="checkbox" class="feat"> Recommendations ranked by impact</label></li>
+            <li><label><input type="checkbox" class="feat"> Goals & streaks</label></li>
+            <li><label><input type="checkbox" class="feat"> Export PDF report</label></li>
+          </ul>
+          <div class="progress" aria-label="Feature completion">
+            <span id="featProgress"></span>
+          </div>
+          <p class="small muted" id="featCount">0/7 complete</p>
+        </div>
+        <div>
+          <table>
+            <thead><tr><th>Scope</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>MVP</td><td>Manual entry, local storage, basic charts, static factors</td></tr>
+              <tr><td>Polish</td><td>Account login, cloud sync, location‑aware factors</td></tr>
+              <tr><td>Stretch</td><td>Smart meter import, receipt OCR, gamified challenges</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>High‑Level Architecture</h2>
+      <div class="arch">
+        <div class="box">Client (HTML/CSS/JS)<br><span class="small muted">PWA + IndexedDB</span></div>
+        <div class="box">API Gateway<br><span class="small muted">/auth • /log • /stats</span></div>
+        <div class="box">Computation Service<br><span class="small muted">Emission factors, rules</span></div>
+        <div class="box">Database<br><span class="small muted">Users • Logs • Factors</span></div>
+      </div>
+      <p class="small muted">Tip: Start local‑first; add cloud sync in Sprint 2.</p>
+    </section>
+
+    <section id="milestones">
+      <h2>Milestones & Timeline</h2>
+      <div class="grid-2">
+        <div>
+          <ol class="list-tight">
+            <li><label><input type="checkbox" class="mile"> Sprint 0: Research factors & sketch UI</label></li>
+            <li><label><input type="checkbox" class="mile"> Sprint 1: Activity forms + local save</label></li>
+            <li><label><input type="checkbox" class="mile"> Sprint 2: Charts & recommendations</label></li>
+            <li><label><input type="checkbox" class="mile"> Sprint 3: Auth + simple backend</label></li>
+            <li><label><input type="checkbox" class="mile"> Sprint 4: Usability tests (5 users)</label></li>
+            <li><label><input type="checkbox" class="mile"> Sprint 5: Polish + PDF report + demo</label></li>
+          </ol>
+          <div class="progress" aria-label="Milestone completion">
+            <span id="mileProgress"></span>
+          </div>
+          <p class="small muted" id="mileCount">0/6 complete</p>
+        </div>
+        <div class="card">
+          <strong>Definition of Done</strong>
+          <ul class="list-tight">
+            <li>All acceptance criteria met</li>
+            <li>Lint/tests pass in CI</li>
+            <li>Accessibility check (Lighthouse ≥ 90)</li>
+            <li>One‑page case study written</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="rubric">
+      <h2>Assessment Rubric</h2>
+      <table>
+        <thead><tr><th>Criterion</th><th>Excellent (A)</th><th>Good (B)</th><th>Needs Work</th></tr></thead>
+        <tbody>
+          <tr><td>Technical Depth</td><td>Clean architecture, tests, perf</td><td>Solid MVP with tests</td><td>Bugs, no tests</td></tr>
+          <tr><td>UX & A11y</td><td>Usable on mobile, ARIA labels</td><td>Usable, minor gaps</td><td>Confusing or inaccessible</td></tr>
+          <tr><td>Data Literacy</td><td>Transparent factors & units</td><td>Basic factors documented</td><td>No sources, wrong units</td></tr>
+          <tr><td>Impact</td><td>Quantified CO₂e + ₹ saved</td><td>Some metrics</td><td>No measurable impact</td></tr>
+          <tr><td>Team Process</td><td>Clear roles, retros, CI/CD</td><td>Mostly organized</td><td>Ad‑hoc</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="team">
+      <h2>Team Roles</h2>
+      <div class="grid-3">
+        <div class="card role editable" contenteditable="true"><i>👩‍💻</i><div><strong>Lead Dev</strong><br><span class="small muted">Architecture, code reviews, CI</span></div></div>
+        <div class="card role editable" contenteditable="true"><i>🎨</i><div><strong>UX Designer</strong><br><span class="small muted">Flows, wireframes, tests</span></div></div>
+        <div class="card role editable" contenteditable="true"><i>📊</i><div><strong>Data/Factors</strong><br><span class="small muted">Emission factors & validation</span></div></div>
+      </div>
+    </section>
+
+    <section id="kanban">
+      <h2>Kanban (editable)</h2>
+      <div class="kanban">
+        <div class="kanban-col">
+          <h4>Todo</h4>
+          <div class="card editable" contenteditable="true">Design activity forms<br>Pick charting lib</div>
+        </div>
+        <div class="kanban-col">
+          <h4>In Progress</h4>
+          <div class="card editable" contenteditable="true">Implement local storage<br>Create sample data</div>
+        </div>
+        <div class="kanban-col">
+          <h4>Done</h4>
+          <div class="card editable" contenteditable="true">Project plan page</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="risks">
+      <h2>Risks & Mitigations</h2>
+      <ul class="list-tight">
+        <li><strong>Incorrect factors</strong> → Validate with 2 sources; show assumptions</li>
+        <li><strong>Scope creep</strong> → MVP first; time‑boxed sprints</li>
+        <li><strong>Low engagement</strong> → Gamify streaks; focus on ₹ savings</li>
+      </ul>
+    </section>
+
+    <section id="resources">
+      <h2>Starter Resources</h2>
+      <p class="small muted">Swap these with resources for your region/course.</p>
+      <ul class="list-tight">
+        <li>Charts: Chart.js, Apache ECharts</li>
+        <li>Auth: Firebase Auth / Supabase</li>
+        <li>Hosting: Netlify / Vercel / Render</li>
+        <li>Open data: Government power tariffs, public transport fares</li>
+      </ul>
+      <div class="success small">Pro tip: Pair‑program at least one core feature to share knowledge.</div>
+    </section>
+
+    <footer>
+      <span>© 2025 EcoTrack PBL Template • Single‑file HTML. Edit, save, and print.</span>
+    </footer>
+  </div>
+
+  <script>
+    const qs=(s,sc=document)=>sc.querySelector(s); const qsa=(s,sc=document)=>Array.from(sc.querySelectorAll(s));
+
+    // theme toggle
+    const themeBtn = qs('#themeBtn');
+    const resetBtn = qs('#resetBtn');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const THEME_KEY='ecotrack_theme';
+    const SAVE_KEY='ecotrack_state_v1';
+
+    function setTheme(t){ document.documentElement.setAttribute('data-theme', t); localStorage.setItem(THEME_KEY, t); }
+    (function initTheme(){ setTheme(localStorage.getItem(THEME_KEY)|| (prefersDark? 'dark':'light')); })();
+    themeBtn.addEventListener('click',()=>{ setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});
+
+    // Persist checkboxes and editable blocks
+    function saveState(){
+      const state={
+        feats: qsa('.feat').map(cb=>cb.checked),
+        miles: qsa('.mile').map(cb=>cb.checked),
+        edits: qsa('.editable').map(el=>el.innerHTML),
+      };
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+    function loadState(){
+      const raw=localStorage.getItem(SAVE_KEY); if(!raw) return updateProgress();
+      try{ const s=JSON.parse(raw);
+        qsa('.feat').forEach((cb,i)=> cb.checked = !!(s.feats||[])[i]);
+        qsa('.mile').forEach((cb,i)=> cb.checked = !!(s.miles||[])[i]);
+        qsa('.editable').forEach((el,i)=>{ if(s.edits && typeof s.edits[i]==='string') el.innerHTML = s.edits[i]; });
+      }catch(e){ console.warn('state load failed', e); }
+      updateProgress();
+    }
+    function updateProgress(){
+      const feats=qsa('.feat'); const miles=qsa('.mile');
+      const fDone=feats.filter(x=>x.checked).length; const mDone=miles.filter(x=>x.checked).length;
+      const fPct = feats.length? Math.round((fDone/feats.length)*100) : 0;
+      const mPct = miles.length? Math.round((mDone/miles.length)*100) : 0;
+      qs('#featProgress').style.width=fPct+'%';
+      qs('#mileProgress').style.width=mPct+'%';
+      qs('#featCount').textContent=`${fDone}/${feats.length} complete`;
+      qs('#mileCount').textContent=`${mDone}/${miles.length} complete`;
+    }
+    qsa('input[type="checkbox"]').forEach(cb=> cb.addEventListener('change', saveState));
+    qsa('.editable').forEach(el=> el.addEventListener('input', ()=>{ // simple debounce
+      window.clearTimeout(el.__t); el.__t=setTimeout(saveState, 300);
+    }));
+
+    resetBtn.addEventListener('click',()=>{
+      if(confirm('Reset all saved progress and edits?')){ localStorage.removeItem(SAVE_KEY); location.reload(); }
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
